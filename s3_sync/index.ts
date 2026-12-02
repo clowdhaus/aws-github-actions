@@ -1,8 +1,7 @@
+import {promises as fs} from 'node:fs';
 import * as core from '@actions/core';
 import AwsCli from '@aws-github-actions/awscli-core';
 import stringArgv from 'string-argv';
-
-import {promises as fs} from 'fs';
 
 const run = async (): Promise<void> => {
   try {

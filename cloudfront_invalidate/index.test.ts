@@ -1,5 +1,5 @@
-import {describe, it, expect, vi, beforeEach} from 'vitest';
 import * as core from '@actions/core';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
 
 vi.mock('@actions/core');
 vi.mock('@aws-sdk/client-cloudfront', () => {

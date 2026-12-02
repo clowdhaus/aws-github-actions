@@ -14,7 +14,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
-      - 'eslint.config.mjs'
+      - 'biome.json'
   push:
     branches:
       - main
@@ -28,7 +28,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
-      - 'eslint.config.mjs'
+      - 'biome.json'
 
 permissions:
   contents: read
