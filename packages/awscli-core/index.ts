@@ -3,8 +3,6 @@ import * as exec from '@actions/exec';
 import * as io from '@actions/io';
 import * as tc from '@actions/tool-cache';
 
-import * as process from 'process';
-
 export default class AwsCli {
   private readonly path: string;
 
@@ -33,7 +31,12 @@ export default class AwsCli {
         const arch = process.arch === 'arm64' ? 'aarch64' : 'x86_64';
         const zipPath = await tc.downloadTool(`https://awscli.amazonaws.com/awscli-exe-linux-${arch}.zip`);
         const extractedDir = await tc.extractZip(zipPath);
-        await exec.exec(`${extractedDir}/aws/install`, ['--bin-dir', '/usr/local/bin', '--install-dir', '/usr/local/aws-cli']);
+        await exec.exec(`${extractedDir}/aws/install`, [
+          '--bin-dir',
+          '/usr/local/bin',
+          '--install-dir',
+          '/usr/local/aws-cli',
+        ]);
         break;
       }
 

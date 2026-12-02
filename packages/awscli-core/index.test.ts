@@ -1,7 +1,7 @@
-import {describe, it, expect, vi, beforeEach} from 'vitest';
 import * as exec from '@actions/exec';
 import * as io from '@actions/io';
 import * as tc from '@actions/tool-cache';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
 
 vi.mock('@actions/core', () => ({
   debug: vi.fn(),
@@ -49,27 +49,23 @@ describe('AwsCli', () => {
     const cli = await AwsCli.getOrInstall();
     await cli.call(['s3', 'ls']);
 
-    expect(exec.exec).toHaveBeenCalledWith(
-      '/usr/local/bin/aws',
-      ['s3', 'ls'],
-      undefined,
-    );
+    expect(exec.exec).toHaveBeenCalledWith('/usr/local/bin/aws', ['s3', 'ls'], undefined);
   });
 
   it('should install aws cli on linux when not found', async () => {
-    vi.mocked(io.which)
-      .mockRejectedValueOnce(new Error('not found'))
-      .mockResolvedValueOnce('/usr/local/bin/aws');
+    vi.mocked(io.which).mockRejectedValueOnce(new Error('not found')).mockResolvedValueOnce('/usr/local/bin/aws');
 
     const {default: AwsCli} = await import('./index');
     const cli = await AwsCli.getOrInstall();
 
     expect(tc.downloadTool).toHaveBeenCalledWith('https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip');
     expect(tc.extractZip).toHaveBeenCalled();
-    expect(exec.exec).toHaveBeenCalledWith(
-      '/tmp/awscli/aws/install',
-      ['--bin-dir', '/usr/local/bin', '--install-dir', '/usr/local/aws-cli'],
-    );
+    expect(exec.exec).toHaveBeenCalledWith('/tmp/awscli/aws/install', [
+      '--bin-dir',
+      '/usr/local/bin',
+      '--install-dir',
+      '/usr/local/aws-cli',
+    ]);
     expect(cli).toBeDefined();
   });
 });

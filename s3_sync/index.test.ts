@@ -1,6 +1,6 @@
-import {describe, it, expect, vi, beforeEach} from 'vitest';
+import {promises as fs} from 'node:fs';
 import * as core from '@actions/core';
-import {promises as fs} from 'fs';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
 
 const mockCall = vi.fn().mockResolvedValue(0);
 
@@ -39,13 +39,7 @@ describe('s3_sync action', () => {
     const {default: run} = await import('./index');
     await run();
 
-    expect(mockCall).toHaveBeenCalledWith([
-      's3',
-      'sync',
-      './dist',
-      's3://my-bucket/assets',
-      '--delete',
-    ]);
+    expect(mockCall).toHaveBeenCalledWith(['s3', 'sync', './dist', 's3://my-bucket/assets', '--delete']);
   });
 
   it('should fail when path is not a directory', async () => {
