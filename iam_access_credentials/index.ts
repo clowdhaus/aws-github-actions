@@ -1,6 +1,6 @@
+import {randomUUID} from 'node:crypto';
 import * as core from '@actions/core';
-import {STSClient, AssumeRoleCommand, GetCallerIdentityCommand} from '@aws-sdk/client-sts';
-import {v4 as uuidv4} from 'uuid';
+import {AssumeRoleCommand, GetCallerIdentityCommand, STSClient} from '@aws-sdk/client-sts';
 
 interface AwsEnvValues {
   accessKeyId: string;
@@ -12,7 +12,7 @@ interface AwsEnvValues {
 
 function exportEnvVariables(config: AwsEnvValues): void {
   // Disable workflow commands
-  const token = uuidv4();
+  const token = randomUUID();
   console.log(`::stop-commands::${token}`);
 
   // Export values as environment variables
@@ -60,7 +60,7 @@ const run = async (): Promise<void> => {
 
     // If assuming role, assume then re-export creds to environment
     const assumeRole = core.getInput('assume-role', {required: false});
-    const useAssumeRole = assumeRole !== '' && assumeRole.toLowerCase() == 'true';
+    const useAssumeRole = assumeRole !== '' && assumeRole.toLowerCase() === 'true';
     if (useAssumeRole) {
       const roleArn = core.getInput('role-arn', {required: true});
       const roleSessionName = core.getInput('role-session-name', {required: true});
@@ -70,7 +70,7 @@ const run = async (): Promise<void> => {
       const params = {
         RoleArn: roleArn,
         RoleSessionName: roleSessionName,
-        DurationSeconds: parseInt(durationSeconds) || 900,
+        DurationSeconds: parseInt(durationSeconds, 10) || 900,
         ...(externalId ? {ExternalId: externalId} : {}),
       };
 

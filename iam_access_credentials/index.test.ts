@@ -1,10 +1,10 @@
-import {describe, it, expect, vi, beforeEach} from 'vitest';
 import * as core from '@actions/core';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
 
 const mockSend = vi.fn();
 
 vi.mock('@actions/core');
-vi.mock('uuid', () => ({v4: () => 'test-uuid'}));
+vi.mock('node:crypto', () => ({randomUUID: () => 'test-uuid'}));
 vi.mock('@aws-sdk/client-sts', () => ({
   STSClient: class {
     send = mockSend;
